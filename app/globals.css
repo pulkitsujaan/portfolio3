@@ -4,6 +4,7 @@
   --background: #171717;
   --foreground: #ffffff;
   --accent: #e82f30;
+  --navbar-h: clamp(48px, min(11.97svh, 14vw), 115px);
 }
 
 @theme inline {
@@ -20,4 +21,17 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+@media (min-width: 768px) and (min-height: 540px) {
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

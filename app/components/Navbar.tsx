@@ -20,10 +20,10 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="w-full bg-background font-sans text-[20px] font-normal leading-normal text-foreground">
+    <header className="fixed inset-x-0 top-0 z-50 w-full bg-background font-sans text-[clamp(14px,1.39vw,26px)] font-normal leading-normal text-foreground">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-[115px] w-full max-w-[1438px] items-start justify-between px-6 pt-[56px] pb-[37px] md:pl-[87px] md:pr-[121px]"
+        className="flex h-[var(--navbar-h)] w-full items-center justify-between px-6 md:px-[4%] md:pt-[min(19px,2svh)]"
       >
         <span className="shrink-0 whitespace-nowrap">PULKIT SUJAAN</span>
         <time className="shrink-0 whitespace-nowrap" suppressHydrationWarning>

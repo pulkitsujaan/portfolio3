@@ -1,54 +1,55 @@
 export default function Intro() {
   return (
     <section
+      id="intro"
       aria-label="Introduction"
-      className="w-full bg-background text-foreground"
+      className="relative w-full scroll-mt-[var(--navbar-h)] overflow-hidden bg-background text-foreground md:h-svh md:min-h-[540px] md:snap-start md:snap-always md:scroll-mt-0 md:pt-[var(--navbar-h)]"
     >
-      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-12 px-6 py-20 md:px-[85px] lg:grid-cols-[minmax(0,656px)_1fr] lg:gap-[67px] lg:py-[90px]">
+      <div className="relative aspect-[1438/846] w-full overflow-hidden [container-type:size] md:aspect-auto md:grid md:h-full md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:grid-rows-[minmax(0,1fr)] md:gap-8 md:overflow-visible md:px-[4%] md:[container-type:normal]">
         {/* Left column: display heading + bio + contact */}
-        <div className="flex flex-col gap-12 lg:gap-[125px]">
-          <h2 className="font-display text-[clamp(3.75rem,10.4vw,150px)] font-normal uppercase leading-[0.92] tracking-[-0.02em] text-foreground">
+        <div className="relative z-20 flex h-full max-w-[56cqw] flex-col justify-between px-[4%] pt-[7cqh] pb-[6cqh] md:max-w-none md:gap-6 md:px-0 md:pt-[clamp(1.25rem,3.5svh,3.5rem)] md:pb-[clamp(2rem,7svh,4.5rem)]">
+          <h2 className="font-display text-[min(10.5cqw,18cqh)] font-normal uppercase leading-[0.94] tracking-[-0.015em] text-foreground md:text-[clamp(3.75rem,min(10.5vw,16svh),180px)]">
             <span className="block">HELLO, I’M</span>
             <span className="block">PULKIT</span>
             <span className="block">SUJAAN</span>
           </h2>
 
-          <div className="flex flex-col gap-8 font-sans text-[16px] font-normal leading-normal text-foreground md:text-[20px] lg:gap-[56px]">
-            <p className="max-w-[656px]">
+          <div className="flex flex-col gap-[3.5cqh] font-sans text-[clamp(6.5px,1.95cqw,14px)] font-normal leading-snug text-foreground md:gap-[clamp(1.25rem,4svh,3.5rem)] md:text-[clamp(15px,min(1.25vw,2.2svh),22px)] md:leading-relaxed">
+            <p className="max-w-[48ch]">
               regular textregular textregular textregular textregular
               textregular textregular textregular textregular textregular
               textregular textregular textregular textregular textregular text
             </p>
 
-            <div className="flex flex-wrap items-center justify-between gap-x-[51px] gap-y-4">
+            <div className="flex flex-wrap items-center gap-x-[4cqw] gap-y-1 md:gap-x-[clamp(2rem,5vw,6rem)] md:gap-y-3">
               <a
                 href="mailto:pulkitsujaan.work@gmail.com"
-                className="transition-opacity hover:opacity-75"
+                className="whitespace-nowrap transition-opacity hover:opacity-75"
               >
                 pulkitsujaan.work
                 <span className="underline decoration-from-font [text-underline-position:from-font]">
                   @gmail.com
                 </span>
               </a>
-              <span className="shrink-0">@pulkitsujaan</span>
+              <span className="shrink-0 whitespace-nowrap">@pulkitsujaan</span>
             </div>
           </div>
         </div>
 
-        {/* Right column: red circle + grayscale portrait */}
-        <div className="flex w-full justify-center lg:justify-end">
-          <div className="relative flex w-full max-w-[586px] items-center justify-center">
+        {/* Right column: red circle + grayscale portrait anchored flush to the bottom */}
+        <div className="pointer-events-none absolute bottom-0 right-[3%] z-10 flex h-full w-auto items-end justify-end md:h-[94svh]">
+          <div className="relative flex h-full max-h-full w-auto aspect-[3104/4096] items-end justify-center">
             <img
               src="/images/intro-ellipse.svg"
               alt=""
               width={397}
               height={397}
-              className="pointer-events-none absolute left-[48%] top-[53%] z-0 h-auto w-[68%] -translate-x-1/2 -translate-y-1/2 select-none"
+              className="pointer-events-none absolute left-[62%] top-[46%] z-0 h-auto w-[68%] -translate-x-1/2 -translate-y-1/2 select-none"
             />
             <img
               src="/images/intro-portrait.png"
               alt="Pulkit Sujaan speaking into a microphone"
-              className="relative z-10 h-auto w-full object-contain select-none"
+              className="relative z-10 h-full max-h-full w-auto object-contain object-bottom select-none"
             />
           </div>
         </div>
