@@ -33,7 +33,7 @@ export const SITE = {
   shortBio:
     "I can probably figure it out if it's in code",
   introBio:
-    "I am a software engineer with a creative approach to problem-solving and a passion for turning ideas into reality. I enjoy exploring new perspectives, experimenting with possibilities, and challenging the conventional way of thinking. Driven by curiosity, creativity, and a constant desire to learn, I believe in making things that leave an impact.",
+    "I am a software engineer. I love problem-solving and a passion for turning ideas into reality. I enjoy exploring new perspectives, experimenting with possibilities, and challenging the conventional way of thinking. Driven by curiosity, creativity, and a constant desire to learn, I believe in making things that leave an impact.",
   location: "anycity, ST. LOUIS",
   availability: "Open to full-time roles, internships, and freelance projects.",
   email: "pulkitsujaan.work@gmail.com",
