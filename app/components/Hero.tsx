@@ -1,3 +1,5 @@
+import { HERO_SOCIALS, SITE } from "../data/portfolio";
+
 const TITLE_LETTERS = ["P", "O", "R", "T", "F", "O", "L", "I", "O"];
 
 export default function Hero() {
@@ -38,24 +40,23 @@ export default function Hero() {
         {/* Bottom metadata row spanning full width, aligned with the navbar */}
         <div className="absolute inset-x-0 bottom-[9%] z-30 flex items-end justify-between px-6 font-sans text-[clamp(10px,1.45cqw,26px)] font-normal leading-snug text-foreground md:px-[4%]">
           <div className="flex max-w-[33cqw] flex-col gap-[clamp(0.5rem,3.2cqh,2.5rem)]">
-            <p>lorem epsum very nice text about me</p>
+            <p>{SITE.shortBio}</p>
             <div className="flex items-center gap-[clamp(1.5rem,12cqw,14rem)]">
-              <a
-                href="#socials"
-                className="w-fit whitespace-nowrap transition-opacity hover:opacity-75"
-              >
-                socials
-              </a>
-              <a
-                href="#socials"
-                className="w-fit whitespace-nowrap transition-opacity hover:opacity-75"
-              >
-                socials
-              </a>
+              {HERO_SOCIALS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-fit whitespace-nowrap transition-opacity hover:opacity-75"
+                >
+                  {social.label}
+                </a>
+              ))}
             </div>
           </div>
 
-          <p className="whitespace-nowrap">anycity, ST. LOUIS</p>
+          <p className="whitespace-nowrap">{SITE.location}</p>
         </div>
       </div>
     </section>

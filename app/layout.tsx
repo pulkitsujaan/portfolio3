@@ -16,8 +16,12 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Personal portfolio",
+  title: {
+    default: "Pulkit Sujaan — Software Engineer & Freelance Developer",
+    template: "%s | Pulkit Sujaan",
+  },
+  description:
+    "Portfolio of Pulkit Sujaan — software engineering projects, technical capabilities, and freelance inquiries.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

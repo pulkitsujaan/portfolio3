@@ -1,3 +1,5 @@
+import { SITE } from "../data/portfolio";
+
 export default function Intro() {
   return (
     <section
@@ -15,23 +17,26 @@ export default function Intro() {
           </h2>
 
           <div className="flex flex-col gap-[3.5cqh] font-sans text-[clamp(6.5px,1.95cqw,14px)] font-normal leading-snug text-foreground md:gap-[clamp(1.25rem,4svh,3.5rem)] md:text-[clamp(15px,min(1.25vw,2.2svh),22px)] md:leading-relaxed">
-            <p className="max-w-[48ch]">
-              regular textregular textregular textregular textregular
-              textregular textregular textregular textregular textregular
-              textregular textregular textregular textregular textregular text
-            </p>
+            <p className="max-w-[48ch]">{SITE.introBio}</p>
 
             <div className="flex flex-wrap items-center gap-x-[4cqw] gap-y-1 md:gap-x-[clamp(2rem,5vw,6rem)] md:gap-y-3">
               <a
-                href="mailto:pulkitsujaan.work@gmail.com"
+                href={`mailto:${SITE.email}`}
                 className="whitespace-nowrap transition-opacity hover:opacity-75"
               >
-                pulkitsujaan.work
+                {SITE.email.split("@")[0]}
                 <span className="underline decoration-from-font [text-underline-position:from-font]">
-                  @gmail.com
+                  @{SITE.email.split("@")[1]}
                 </span>
               </a>
-              <span className="shrink-0 whitespace-nowrap">@pulkitsujaan</span>
+              <a
+                href={SITE.primaryHandleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 whitespace-nowrap transition-opacity hover:opacity-75"
+              >
+                {SITE.primaryHandle}
+              </a>
             </div>
           </div>
         </div>

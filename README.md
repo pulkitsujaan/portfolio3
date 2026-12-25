@@ -1,19 +1,31 @@
 # Pulkit Sujaan — Portfolio
 
-Personal portfolio built with Next.js (App Router), React, TypeScript, and Tailwind CSS v4. Designed as a series of full-viewport editorial sections with a persistent header and smooth desktop scroll snapping.
+Personal portfolio built with Next.js (App Router), React, TypeScript, and Tailwind CSS v4. Designed as a bold editorial showcase with full-viewport snap scrolling on the home page and dedicated routes for projects and contact details.
 
-## Sections
+## Routes
 
-- **Navbar** (`app/components/Navbar.tsx`) — Fixed full-width header displaying the name and current date, with a responsive height (`--navbar-h`).
-- **Hero** (`app/components/Hero.tsx`) — Full-bleed background with edge-to-edge `PORTFOLIO` display typography, overlapping portrait cutout, bio blurb, social links, and location.
-- **Intro** (`app/components/Intro.tsx`) — `HELLO, I’M PULKIT SUJAAN` display heading, short bio, email and handle, and bottom-anchored portrait with red circle accent.
-- **Work** (`app/components/Work.tsx`) — Mirrored bottom-left portrait with red circle accent alongside the `MY WORK` heading and project entries.
+- **`/`** (`app/page.tsx`) — Full-viewport (`100svh`) snap-scrolling home page:
+  - **Hero** (`app/components/Hero.tsx`) — Edge-to-edge `PORTFOLIO` headline, portrait cutout, short bio, social links, and location.
+  - **Intro** (`app/components/Intro.tsx`) — `HELLO, I’M PULKIT SUJAAN` heading, bio, email, handle, and bottom-anchored portrait with red circle accent.
+  - **Work** (`app/components/Work.tsx`) — Featured project preview linking directly to `/work#<slug>` and a **View all work →** redirect to `/work`.
+  - **Skills** (`app/components/Skills.tsx`) — Basic structured capabilities grid ready for final Figma refinements.
+  - **Get in Touch** (`app/components/GetInTouch.tsx`) — Closing CTA linking to `/contact` and opening your Google Drive resume.
+- **`/work`** (`app/work/page.tsx`) — Free-scrolling project archive with category filters (`All`, `Full-Stack`, `Frontend`, `Systems`), engineering highlights, stack tags, and live/source links.
+- **`/contact`** (`app/contact/page.tsx`) — Two-column contact hub with a minimal prefilled email form on the left and copyable email, resume link, and all social/coding handles on the right.
+
+## Updating Content
+
+All copy, links, resume URL, projects, skills, and handles live in a single typed file:
+
+- [`app/data/portfolio.ts`](app/data/portfolio.ts)
+
+Update `SITE.resumeUrl` with your Google Drive link, replace placeholder URLs/copy, and mark up to 2 projects with `featured: true` to show them on `/`.
 
 ## Tech Stack
 
 - **Framework:** Next.js `16.5.1` (App Router)
 - **UI:** React `19.3.1`, TypeScript `5`
-- **Styling:** Tailwind CSS `4.3.3` with CSS container queries (`[container-type:size]`) and desktop scroll snapping (`scroll-snap-type: y mandatory`)
+- **Styling:** Tailwind CSS `4.3.3` with CSS container queries (`[container-type:size]`) and home-scoped desktop scroll snapping (`html:has(.snap-page)`)
 - **Fonts:** [`Anton`](https://fonts.google.com/specimen/Anton) (display) and [`Montserrat`](https://fonts.google.com/specimen/Montserrat) (body), loaded via `next/font/google`
 
 ## Design Tokens
@@ -27,14 +39,12 @@ Defined in `app/globals.css`:
 
 ## Getting Started
 
-Install dependencies and run the development server:
-
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
@@ -42,34 +52,3 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - `npm run build` — Build for production
 - `npm run start` — Run the production server
 - `npm run lint` — Run ESLint
-
-## Project Structure
-
-```text
-app/
-  components/
-    Hero.tsx
-    Intro.tsx
-    Navbar.tsx
-    Work.tsx
-  globals.css
-  layout.tsx
-  page.tsx
-public/
-  images/
-    hero-bg.png
-    hero-portrait.png
-    intro-ellipse.svg
-    intro-portrait.png
-    work-ellipse.svg
-    work-portrait.png
-```
-
-## Responsive Behavior
-
-- **Desktop (`>= 768px`):** Each section fills `100svh` below the fixed navbar and snaps smoothly one section at a time (`prefers-reduced-motion` is respected).
-- **Mobile (`< 768px`):** Sections keep their side-by-side editorial proportions using `aspect-[1438/846]` and CSS container query units.
-
-## Current Status
-
-Layout and responsive alignment are in place for the Navbar, Hero, Intro, and Work sections. Placeholder copy (bio, socials, location, and project entries) is ready to be replaced with final content.

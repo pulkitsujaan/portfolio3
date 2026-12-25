@@ -24,7 +24,7 @@ body {
 }
 
 @media (min-width: 768px) and (min-height: 540px) {
-  html {
+  html:has(.snap-page) {
     scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
   }

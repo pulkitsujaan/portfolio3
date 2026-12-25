@@ -1,17 +1,10 @@
-const PROJECTS = [
-  {
-    title: "Project 1",
-    date: "Jan 2026",
-    description:
-      "Lorem ipsum some regular dude shit that this project is about and seriously nobody cares",
-  },
-  {
-    title: "Project 1",
-    date: "Jan 2026",
-    description:
-      "Lorem ipsum some regular dude shit that this project is about and seriously nobody cares",
-  },
-];
+import Link from "next/link";
+import { PROJECTS } from "../data/portfolio";
+
+const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured).slice(
+  0,
+  2
+);
 
 export default function Work() {
   return (
@@ -42,29 +35,50 @@ export default function Work() {
         {/* Spacer for desktop left column */}
         <div className="hidden md:block" aria-hidden="true" />
 
-        {/* Right column: heading + project list */}
-        <div className="relative z-20 ml-auto flex h-full w-[56cqw] flex-col justify-center gap-[5cqh] pr-[4%] text-foreground md:ml-0 md:w-full md:max-w-[680px] md:gap-[clamp(1.75rem,4.5svh,3rem)] md:pr-0">
+        {/* Right column: heading + featured projects + redirect to /work */}
+        <div className="relative z-20 ml-auto flex h-full w-[56cqw] flex-col justify-center gap-[3.5cqh] pr-[4%] text-foreground md:ml-0 md:w-full md:max-w-[680px] md:gap-[clamp(1.25rem,3.5svh,2.5rem)] md:pr-0">
           <h2 className="font-display text-[min(10.5cqw,18cqh)] font-normal uppercase leading-[0.88] tracking-[-0.015em] md:text-[clamp(3.75rem,min(10.5vw,16svh),180px)]">
             <span className="block">MY</span>
             <span className="block">WORK</span>
           </h2>
 
-          <div className="flex flex-col gap-[4cqh] md:gap-[clamp(1.25rem,3.5svh,2.5rem)]">
-            {PROJECTS.map((project, index) => (
-              <article
-                key={index}
-                className="flex flex-col gap-[1.5cqh] font-sans text-[clamp(6.5px,1.85cqw,14px)] leading-snug md:gap-[clamp(0.4rem,1.2svh,0.9rem)] md:text-[clamp(15px,min(1.25vw,2.2svh),22px)] md:leading-normal"
+          <div className="flex flex-col gap-[3cqh] md:gap-[clamp(1rem,3svh,2rem)]">
+            {FEATURED_PROJECTS.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/work#${project.slug}`}
+                className="group flex flex-col gap-[1cqh] font-sans text-[clamp(6.5px,1.8cqw,14px)] leading-snug transition-opacity hover:opacity-80 md:gap-[clamp(0.35rem,1svh,0.7rem)] md:text-[clamp(14px,min(1.15vw,2svh),20px)] md:leading-normal"
               >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-bold">{project.title}</h3>
-                  <span className="shrink-0 whitespace-nowrap font-normal italic">
+                  <h3 className="font-bold transition-colors group-hover:text-accent">
+                    {project.title}
+                  </h3>
+                  <span className="shrink-0 whitespace-nowrap font-normal italic text-foreground/75">
                     {project.date}
                   </span>
                 </div>
-                <p className="font-normal">{project.description}</p>
-              </article>
+                <p className="line-clamp-2 font-normal text-foreground/90">
+                  {project.summary}
+                </p>
+                <p className="hidden text-[clamp(11px,0.9vw,14px)] uppercase tracking-wide text-foreground/60 md:block">
+                  {project.role} · {project.stack.slice(0, 3).join(" / ")}
+                </p>
+              </Link>
             ))}
           </div>
+
+          <Link
+            href="/work"
+            className="group inline-flex w-fit items-center gap-2 font-sans text-[clamp(7px,1.8cqw,13px)] font-bold uppercase tracking-[0.12em] text-accent transition-opacity hover:opacity-80 md:text-[clamp(13px,1vw,16px)]"
+          >
+            <span>View all work</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </Link>
         </div>
       </div>
     </section>
