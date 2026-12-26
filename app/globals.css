@@ -13,6 +13,7 @@
   --color-accent: var(--accent);
   --font-sans: var(--font-montserrat), "Montserrat", sans-serif;
   --font-display: var(--font-anton), "Anton", sans-serif;
+  --font-pixel: var(--font-pixel), "Pixelify Sans", monospace;
   --font-anton: var(--font-anton), "Anton", sans-serif;
   --font-montserrat: var(--font-montserrat), "Montserrat", sans-serif;
 }

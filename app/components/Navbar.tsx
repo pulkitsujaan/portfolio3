@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
 import { SITE } from "../data/portfolio";
 
 const NAV_LINKS = [
@@ -10,33 +9,8 @@ const NAV_LINKS = [
   { label: "CONTACT", href: "/contact" },
 ];
 
-const emptySubscribe = () => () => {};
-
-function formatCurrentDate(date: Date): string {
-  return date
-    .toLocaleDateString("en-US", {
-      month: "short",
-      day: "2-digit",
-      year: "numeric",
-    })
-    .toUpperCase();
-}
-
-function getClientDate() {
-  return formatCurrentDate(new Date());
-}
-
-function getServerDate() {
-  return "";
-}
-
 export default function Navbar() {
   const pathname = usePathname();
-  const currentDate = useSyncExternalStore(
-    emptySubscribe,
-    getClientDate,
-    getServerDate
-  );
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full bg-background font-sans text-[clamp(12px,1.2vw,20px)] font-normal leading-normal text-foreground">
@@ -51,7 +25,7 @@ export default function Navbar() {
           {SITE.name}
         </Link>
 
-        <div className="flex items-center gap-5 md:gap-[clamp(1.75rem,3.5vw,3.5rem)]">
+        <div className="flex items-center gap-4 sm:gap-5 md:gap-[clamp(1.75rem,3.5vw,3.5rem)]">
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -70,12 +44,20 @@ export default function Navbar() {
             );
           })}
 
-          <time
-            className="hidden shrink-0 whitespace-nowrap text-foreground/75 sm:inline"
-            suppressHydrationWarning
+          <a
+            href={SITE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group shrink-0 whitespace-nowrap text-accent transition-opacity hover:opacity-80"
           >
-            {currentDate || "\u00A0"}
-          </time>
+            RESUME{" "}
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            >
+              ↗
+            </span>
+          </a>
         </div>
       </nav>
     </header>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SITE } from "../data/portfolio";
 import ScrollFade from "./ScrollFade";
 
@@ -50,16 +51,20 @@ export default function Intro() {
         <div className="pointer-events-none absolute bottom-0 right-[3%] z-10 flex h-full w-auto items-end justify-end md:h-[94svh]">
           <ScrollFade className="h-full" delay={140} offsetY={36}>
             <div className="relative flex h-full max-h-full w-auto aspect-[3104/4096] items-end justify-center">
-              <img
+              <Image
                 src="/images/intro-ellipse.svg"
                 alt=""
                 width={397}
                 height={397}
+                unoptimized
                 className="pointer-events-none absolute left-[62%] top-[46%] z-0 h-auto w-[68%] -translate-x-1/2 -translate-y-1/2 select-none"
               />
-              <img
-                src="/images/intro-portrait.png"
+              <Image
+                src="/images/intro-portrait.webp"
                 alt="Pulkit Sujaan speaking into a microphone"
+                width={3104}
+                height={4096}
+                sizes="(max-width: 768px) 50vw, 45vw"
                 className="relative z-10 h-full max-h-full w-auto object-contain object-bottom select-none"
               />
             </div>

@@ -2,22 +2,50 @@
 
 import { type FormEvent, useState } from "react";
 
+type Status = "idle" | "sending" | "success" | "error";
+
 export default function ContactForm({ email }: { email: string }) {
   const [name, setName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [feedback, setFeedback] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const subject = encodeURIComponent(
-      `Portfolio inquiry from ${name.trim() || "visitor"}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${senderEmail.trim()}\n\n${message.trim()}`
-    );
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    setStatus("sending");
+    setFeedback("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: senderEmail.trim(),
+          message: message.trim(),
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok) {
+        setStatus("success");
+        setFeedback("Thanks for reaching out! I’ll get back to you soon.");
+        setName("");
+        setSenderEmail("");
+        setMessage("");
+      } else {
+        setStatus("error");
+        setFeedback(
+          data.message ||
+            `Something went wrong. Please email ${email} directly.`
+        );
+      }
+    } catch {
+      setStatus("error");
+      setFeedback(`Something went wrong. Please email ${email} directly.`);
+    }
   }
 
   return (
@@ -30,7 +58,7 @@ export default function ContactForm({ email }: { email: string }) {
           Send a message
         </h2>
         <p className="font-sans text-[14px] text-foreground/65">
-          Opens your email client pre-filled with your message.
+          Have a question, role, or project in mind? Drop a message below.
         </p>
       </div>
 
@@ -73,20 +101,28 @@ export default function ContactForm({ email }: { email: string }) {
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
         <button
           type="submit"
-          className="group inline-flex cursor-pointer items-center gap-3 bg-foreground px-7 py-3.5 font-sans text-[13px] font-bold uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent hover:text-foreground"
+          disabled={status === "sending"}
+          className="group inline-flex cursor-pointer items-center gap-3 bg-foreground px-7 py-3.5 font-sans text-[13px] font-bold uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <span>Send message</span>
-          <span
-            aria-hidden="true"
-            className="transition-transform group-hover:translate-x-1"
-          >
-            →
-          </span>
+          <span>{status === "sending" ? "Sending..." : "Send message"}</span>
+          {status !== "sending" && (
+            <span
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-1"
+            >
+              →
+            </span>
+          )}
         </button>
 
-        {submitted && (
-          <p className="font-sans text-[13px] text-accent">
-            Email draft opened — feel free to hit send.
+        {feedback && (
+          <p
+            role="status"
+            className={`font-sans text-[13px] ${
+              status === "success" ? "text-foreground" : "text-accent"
+            }`}
+          >
+            {feedback}
           </p>
         )}
       </div>

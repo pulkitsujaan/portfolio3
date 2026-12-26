@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { Project, ProjectCategory } from "../data/portfolio";
 
@@ -110,9 +111,12 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
                   aria-label={`Open live preview of ${project.title}`}
                   className="group/preview block w-full overflow-hidden border border-foreground/15 transition-colors hover:border-accent"
                 >
-                  <img
+                  <Image
                     src={project.previewImage}
                     alt={`${project.title} live preview`}
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 768px) 100vw, 340px"
                     className="aspect-video w-full object-cover object-top transition-transform duration-500 ease-out group-hover/preview:scale-105"
                   />
                 </a>

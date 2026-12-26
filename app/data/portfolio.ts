@@ -31,31 +31,18 @@ export type SkillGroup = {
 export const SITE = {
   name: "PULKIT SUJAAN",
   role: "Full-Stack Developer & CSE Student @ IIIT Una",
-  shortBio: "I can probably figure it out if it's in code",
+  shortBio: "he who remains.",
   introBio:
     "I am a software engineer. I love problem-solving and a passion for turning ideas into reality. I enjoy exploring new perspectives, experimenting with possibilities, and challenging the conventional way of thinking. Driven by curiosity, creativity, and a constant desire to learn, I believe in making things that leave an impact.",
   location: "IIIT Una, India",
   availability:
-    "B.Tech CSE @ IIIT Una (2024–2028). Open to internships, freelance web development, and collaborations.",
-  email: "pulkitsujaan.work@gmail.com",
+    "Open to internships, freelance web development, and collaborations.",
+  email: "hello@pulkitsujaan.dev",
   primaryHandle: "@pulkitsujaan",
   primaryHandleUrl: "https://github.com/pulkitsujaan",
   resumeUrl:
     "https://drive.google.com/file/d/14K6v6Mrui9ONiqAZR2ysoMex7-MmSGvR/view?usp=sharing",
 };
-
-export const HERO_SOCIALS: SocialLink[] = [
-  {
-    label: "GitHub",
-    handle: "@pulkitsujaan",
-    href: "https://github.com/pulkitsujaan",
-  },
-  {
-    label: "LinkedIn",
-    handle: "in/pulkitsujaan",
-    href: "https://linkedin.com/in/pulkitsujaan",
-  },
-];
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
@@ -120,7 +107,7 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://chatapp-pulkit.vercel.app/",
     repoUrl: "https://github.com/pulkitsujaan/Chat",
-    previewImage: "/images/projects/chat-app.png",
+    previewImage: "/images/projects/chat-app.webp",
     featured: true,
   },
   {
@@ -146,7 +133,7 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://daykeep-frontend.vercel.app",
     repoUrl: "https://github.com/pulkitsujaan/daykeep-frontend",
-    previewImage: "/images/projects/daykeep.png",
+    previewImage: "/images/projects/daykeep.webp",
     featured: true,
   },
   {
@@ -164,7 +151,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "React", "Solana Web3.js", "Wallet Adapter", "Vite"],
     liveUrl: "https://solana-wallet-app-hazel.vercel.app/",
     repoUrl: "https://github.com/pulkitsujaan/solana-wallet-app",
-    previewImage: "/images/projects/solana-wallet.png",
+    previewImage: "/images/projects/solana-wallet.webp",
     featured: false,
   },
   {

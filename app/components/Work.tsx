@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PROJECTS } from "../data/portfolio";
 import ScrollFade from "./ScrollFade";
@@ -19,16 +20,20 @@ export default function Work() {
         <div className="pointer-events-none absolute bottom-0 left-[4%] z-10 flex h-[112%] w-auto items-end justify-start md:h-[104svh]">
           <ScrollFade className="h-full" delay={120} offsetY={36}>
             <div className="relative flex h-full max-h-full w-auto aspect-[1536/2684] items-end justify-center">
-              <img
+              <Image
                 src="/images/work-ellipse.svg"
                 alt=""
                 width={549}
                 height={549}
+                unoptimized
                 className="pointer-events-none absolute left-1/2 top-[56%] z-0 h-auto w-[108%] max-w-none -translate-x-1/2 -translate-y-1/2 select-none"
               />
-              <img
-                src="/images/work-portrait.png"
+              <Image
+                src="/images/work-portrait.webp"
                 alt="Pulkit Sujaan holding a microphone"
+                width={1536}
+                height={2684}
+                sizes="(max-width: 768px) 45vw, 35vw"
                 className="relative z-10 h-full max-h-full w-auto object-contain object-bottom select-none"
               />
             </div>
