@@ -8,6 +8,12 @@ import { PROJECTS, SITE } from "../data/portfolio";
 export const metadata: Metadata = {
   title: "Work",
   description: `Selected engineering projects and freelance work by ${SITE.name}.`,
+  alternates: { canonical: "/work" },
+  openGraph: {
+    title: "Work | Pulkit Sujaan",
+    description: `Selected engineering projects and freelance work by ${SITE.name}.`,
+    url: "https://pulkitsujaan.dev/work",
+  },
 };
 
 export default function WorkPage() {

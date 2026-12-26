@@ -9,6 +9,12 @@ import { SITE, SOCIAL_LINKS } from "../data/portfolio";
 export const metadata: Metadata = {
   title: "Contact",
   description: `Get in touch with ${SITE.name} — email, resume, and all social handles.`,
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact | Pulkit Sujaan",
+    description: `Get in touch with ${SITE.name} — email, resume, and all social handles.`,
+    url: "https://pulkitsujaan.dev/contact",
+  },
 };
 
 export default function ContactPage() {

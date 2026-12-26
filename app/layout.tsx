@@ -28,12 +28,41 @@ export const metadata: Metadata = {
     template: "%s | Pulkit Sujaan",
   },
   description:
-    "Portfolio of Pulkit Sujaan — Full-stack engineering projects, technical capabilities, and freelance inquiries.",
+    "Portfolio of Pulkit Sujaan — Full-stack developer and B.Tech CSE student at IIIT Una. Building React, Next.js, Node.js, and backend systems.",
+  keywords: [
+    "Pulkit Sujaan",
+    "Full-Stack Developer",
+    "Software Engineer",
+    "IIIT Una",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Freelance Developer",
+    "Portfolio",
+  ],
+  authors: [{ name: "Pulkit Sujaan", url: "https://pulkitsujaan.dev" }],
+  creator: "Pulkit Sujaan",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Pulkit Sujaan — Full-Stack Developer",
     description:
       "Full-stack engineering projects, technical capabilities, and freelance inquiries.",
+    url: "https://pulkitsujaan.dev",
     type: "website",
+    locale: "en_US",
     siteName: "Pulkit Sujaan",
   },
   twitter: {
