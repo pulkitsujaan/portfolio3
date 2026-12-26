@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SITE } from "../data/portfolio";
 import ScrollFade from "./ScrollFade";
+import { SocialIcon } from "./SocialIcons";
 
 export default function Intro() {
   return (
@@ -22,25 +23,26 @@ export default function Intro() {
 
           <ScrollFade delay={120}>
             <div className="flex flex-col gap-[3.5cqh] font-sans text-[clamp(6.5px,1.95cqw,14px)] font-normal leading-snug text-foreground md:gap-[clamp(1.25rem,4svh,3.5rem)] md:text-[clamp(15px,min(1.25vw,2.2svh),22px)] md:leading-relaxed">
-              <p className="max-w-[48ch]">{SITE.introBio}</p>
+              <p className="max-w-[48ch] text-justify">{SITE.introBio}</p>
 
               <div className="flex flex-wrap items-center gap-x-[4cqw] gap-y-1 md:gap-x-[clamp(2rem,5vw,6rem)] md:gap-y-3">
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="whitespace-nowrap transition-opacity hover:opacity-75"
+                  className="whitespace-nowrap underline decoration-from-font [text-underline-position:from-font] transition-opacity hover:opacity-75"
                 >
-                  {SITE.email.split("@")[0]}
-                  <span className="underline decoration-from-font [text-underline-position:from-font]">
-                    @{SITE.email.split("@")[1]}
-                  </span>
+                  {SITE.email}
                 </a>
                 <a
                   href={SITE.primaryHandleUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 whitespace-nowrap transition-opacity hover:opacity-75"
+                  className="inline-flex shrink-0 items-center gap-[0.45em] whitespace-nowrap transition-opacity hover:opacity-75"
                 >
-                  {SITE.primaryHandle}
+                  <SocialIcon
+                    label="GitHub"
+                    className="h-[1em] w-[1em] shrink-0"
+                  />
+                  <span>{SITE.primaryHandle}</span>
                 </a>
               </div>
             </div>
