@@ -96,13 +96,29 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
               </div>
             </div>
 
-            {/* Meta + links */}
-            <div className="flex flex-row flex-wrap items-center gap-6 md:flex-col md:items-end md:justify-between md:gap-4">
+            {/* Meta + live preview + links */}
+            <div className="flex flex-col gap-4 md:w-[clamp(240px,22vw,340px)] md:items-end md:justify-between">
               <span className="font-sans text-[14px] italic text-foreground/65">
                 {project.date}
               </span>
 
-              <div className="flex items-center gap-5 md:flex-col md:items-end md:gap-2.5">
+              {project.previewImage && project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open live preview of ${project.title}`}
+                  className="group/preview block w-full overflow-hidden border border-foreground/15 transition-colors hover:border-accent"
+                >
+                  <img
+                    src={project.previewImage}
+                    alt={`${project.title} live preview`}
+                    className="aspect-video w-full object-cover object-top transition-transform duration-500 ease-out group-hover/preview:scale-105"
+                  />
+                </a>
+              )}
+
+              <div className="flex items-center gap-5 md:flex-col md:items-end md:gap-2">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}

@@ -10,7 +10,10 @@ export default function Hero() {
     >
       <div className="relative aspect-[1438/846] w-full overflow-hidden bg-background text-foreground [container-type:size] md:aspect-auto md:h-full">
         {/* Background image layer — full-bleed, matches Figma vertical crop window (h-[238.85%] top-[-66.24%]) */}
-        <div className="pointer-events-none absolute -inset-x-[3.5%] inset-y-0 z-0 overflow-hidden select-none">
+        <div
+          className="animate-fade-in pointer-events-none absolute -inset-x-[3.5%] inset-y-0 z-0 overflow-hidden select-none"
+          style={{ animationDelay: "0ms" }}
+        >
           <img
             src="/images/hero-bg.png"
             alt=""
@@ -21,7 +24,8 @@ export default function Hero() {
         {/* Giant edge-to-edge PORTFOLIO headline */}
         <h1
           aria-label="PORTFOLIO"
-          className="pointer-events-none absolute inset-x-0 top-[37.5%] z-10 flex w-full -translate-y-1/2 select-none items-center justify-between px-[0.6%] font-display text-[min(25.2cqw,56cqh)] font-normal leading-none text-accent"
+          className="animate-fade-in pointer-events-none absolute inset-x-0 top-[37.5%] z-10 flex w-full -translate-y-1/2 select-none items-center justify-between px-[0.6%] font-display text-[min(25.2cqw,56cqh)] font-normal leading-none text-accent"
+          style={{ animationDelay: "120ms" }}
         >
           {TITLE_LETTERS.map((letter, index) => (
             <span key={index} className="flex-1 text-center">
@@ -34,11 +38,15 @@ export default function Hero() {
         <img
           src="/images/hero-portrait.png"
           alt="Pulkit Sujaan portrait"
-          className="pointer-events-none absolute bottom-0 left-[50.8%] z-20 h-[126%] w-auto max-w-none -translate-x-1/2 select-none"
+          className="animate-fade-in pointer-events-none absolute bottom-0 left-[50.8%] z-20 h-[126%] w-auto max-w-none -translate-x-1/2 select-none"
+          style={{ animationDelay: "220ms" }}
         />
 
         {/* Bottom metadata row spanning full width, aligned with the navbar */}
-        <div className="absolute inset-x-0 bottom-[9%] z-30 flex items-end justify-between px-6 font-sans text-[clamp(10px,1.45cqw,26px)] font-normal leading-snug text-foreground md:px-[4%]">
+        <div
+          className="animate-fade-in absolute inset-x-0 bottom-[9%] z-30 flex items-end justify-between px-6 font-sans text-[clamp(10px,1.45cqw,26px)] font-normal leading-snug text-foreground md:px-[4%]"
+          style={{ animationDelay: "320ms" }}
+        >
           <div className="flex max-w-[33cqw] flex-col gap-[clamp(0.5rem,3.2cqh,2.5rem)]">
             <p>{SITE.shortBio}</p>
             <div className="flex items-center gap-[clamp(1.5rem,12cqw,14rem)]">
