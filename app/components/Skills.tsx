@@ -20,7 +20,7 @@ export default function Skills() {
           </div>
         </ScrollFade>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 md:gap-[clamp(1.5rem,3vw,3rem)]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 md:gap-[clamp(1.5rem,3vw,3rem)]">
           {SKILL_GROUPS.map((group, index) => (
             <ScrollFade key={group.index} delay={index * 90}>
               <div className="flex flex-col gap-4 border-t border-foreground/15 pt-5 md:border-t-0 md:pt-0">

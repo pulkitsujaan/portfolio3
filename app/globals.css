@@ -4,7 +4,13 @@
   --background: #171717;
   --foreground: #ffffff;
   --accent: #e82f30;
-  --navbar-h: clamp(48px, min(11.97svh, 14vw), 115px);
+  --navbar-h: clamp(72px, 10svh, 92px);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --navbar-h: clamp(48px, min(11.97svh, 14vw), 115px);
+  }
 }
 
 @theme inline {
@@ -34,8 +40,8 @@ body {
   outline-offset: 3px;
 }
 
-/* Custom dark scrollbar */
 html {
+  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.22) var(--background);
 }

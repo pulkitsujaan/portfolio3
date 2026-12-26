@@ -35,8 +35,8 @@ export default function ScrollFade({
         setVisible(entry.isIntersecting);
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -6% 0px",
+        threshold: 0.08,
+        rootMargin: "0px 0px -4% 0px",
       }
     );
 
