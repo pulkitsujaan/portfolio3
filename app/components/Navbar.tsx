@@ -20,12 +20,12 @@ export default function Navbar() {
       >
         <Link
           href="/"
-          className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap text-[11.5px] font-bold tracking-[0.08em] transition-opacity hover:opacity-75 sm:text-[13px] md:min-h-0 md:font-normal md:text-[inherit] md:tracking-normal"
+          className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap text-[14px] font-bold tracking-[0.08em] transition-opacity hover:opacity-75 sm:text-[15px] md:min-h-0 md:font-normal md:text-[inherit] md:tracking-normal"
         >
           {SITE.name}
         </Link>
 
-        <div className="flex shrink-0 items-center gap-3 sm:gap-5 md:gap-[clamp(1.75rem,3.5vw,3.5rem)]">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-5 md:gap-[clamp(1.75rem,3.5vw,3.5rem)]">
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
             return (

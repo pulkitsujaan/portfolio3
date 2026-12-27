@@ -8,7 +8,7 @@ export default function Intro() {
     <section
       id="intro"
       aria-label="Introduction"
-      className="relative w-full scroll-mt-[var(--navbar-h)] overflow-hidden border-b border-foreground/10 bg-background text-foreground lg:h-svh lg:min-h-[540px] lg:snap-start lg:snap-always lg:scroll-mt-0 lg:border-b-0 lg:pt-[var(--navbar-h)]"
+      className="relative w-full scroll-mt-[var(--navbar-h)] overflow-hidden border-b border-foreground/10 bg-background text-foreground lg:h-svh lg:min-h-[540px] lg:scroll-mt-0 lg:border-b-0 lg:pt-[var(--navbar-h)]"
     >
       <div className="relative grid w-full grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] items-end gap-x-1 px-6 pt-10 pb-8 md:grid-cols-2 md:grid-rows-[auto_auto] md:items-center md:gap-x-8 md:gap-y-6 md:px-[4%] md:py-14 lg:h-full lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:items-stretch lg:gap-y-0 lg:overflow-visible lg:pt-[clamp(1.25rem,3.5svh,3.5rem)] lg:pb-[clamp(2rem,7svh,4.5rem)]">
         {/* Heading — mobile top-left beside portrait, md+ top-left */}
@@ -76,7 +76,7 @@ export default function Intro() {
                 width={3104}
                 height={4096}
                 sizes="(max-width: 768px) 58vw, (max-width: 1024px) 42vw, 45vw"
-                className="relative z-10 h-full max-h-full w-auto object-contain object-bottom select-none md:[mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)] lg:[mask-image:none]"
+                className="relative z-10 h-full max-h-full w-auto object-contain object-bottom select-none md:[mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
               />
             </div>
           </ScrollFade>

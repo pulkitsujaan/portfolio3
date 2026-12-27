@@ -8,7 +8,7 @@ export default function Hero() {
   return (
     <section
       aria-label="Hero"
-      className="w-full bg-background pt-[var(--navbar-h)] lg:h-svh lg:min-h-[540px] lg:snap-start lg:snap-always"
+      className="w-full bg-background pt-[var(--navbar-h)] lg:h-svh lg:min-h-[540px]"
     >
       <div className="relative h-[calc(100svh-var(--navbar-h))] min-h-[320px] w-full overflow-hidden bg-background text-foreground [container-type:size] lg:h-full lg:min-h-0">
         {/* Background image layer — full-bleed without aspect distortion */}
@@ -50,8 +50,9 @@ export default function Hero() {
           alt="Pulkit Sujaan portrait"
           width={1752}
           height={2336}
-          priority
-          sizes="(max-width: 768px) 80vw, (max-width: 1024px) 85vw, 55vw"
+          preload
+          fetchPriority="high"
+          unoptimized
           className="animate-fade-in pointer-events-none absolute bottom-0 left-1/2 z-20 h-[92%] w-auto max-w-none -translate-x-1/2 select-none sm:h-[90%] md:h-[92%] lg:left-[50.8%] lg:h-[126%]"
           style={{ animationDelay: "220ms" }}
         />

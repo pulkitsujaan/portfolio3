@@ -8,7 +8,7 @@ export default function GetInTouch() {
     <section
       id="get-in-touch"
       aria-label="Get in Touch"
-      className="relative flex w-full scroll-mt-[var(--navbar-h)] flex-col justify-between bg-background text-foreground lg:h-svh lg:min-h-[540px] lg:snap-start lg:snap-always lg:scroll-mt-0 lg:pt-[var(--navbar-h)]"
+      className="relative flex w-full scroll-mt-[var(--navbar-h)] flex-col justify-between bg-background text-foreground lg:h-svh lg:min-h-[540px] lg:scroll-mt-0 lg:pt-[var(--navbar-h)]"
     >
       <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center md:px-[4%] md:py-20 lg:py-0">
         <ScrollFade>

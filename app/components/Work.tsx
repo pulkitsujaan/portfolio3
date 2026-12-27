@@ -13,7 +13,7 @@ export default function Work() {
     <section
       id="work"
       aria-label="My Work"
-      className="relative w-full scroll-mt-[var(--navbar-h)] overflow-hidden border-b border-foreground/10 bg-background text-foreground lg:h-svh lg:min-h-[540px] lg:snap-start lg:snap-always lg:scroll-mt-0 lg:border-b-0 lg:pt-[var(--navbar-h)]"
+      className="relative w-full scroll-mt-[var(--navbar-h)] overflow-hidden border-b border-foreground/10 bg-background text-foreground lg:h-svh lg:min-h-[540px] lg:scroll-mt-0 lg:border-b-0 lg:pt-[var(--navbar-h)]"
     >
       <div className="relative flex w-full flex-col gap-6 px-6 py-10 md:grid md:grid-cols-2 md:items-center md:gap-8 md:px-[4%] md:py-14 lg:h-full lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[minmax(0,1fr)] lg:items-center lg:gap-8 lg:overflow-visible lg:py-0">
         {/* Tablet & Desktop left portrait + red circle (centered horizontally & vertically in left half on md, flush absolute on lg) */}
@@ -34,7 +34,7 @@ export default function Work() {
                 width={1536}
                 height={2684}
                 sizes="(max-width: 1024px) 38vw, 35vw"
-                className="relative z-10 h-full max-h-full w-auto object-contain object-bottom select-none md:[mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)] lg:[mask-image:none]"
+                className="relative z-10 h-full max-h-full w-auto object-contain object-bottom select-none md:[mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
               />
             </div>
           </ScrollFade>

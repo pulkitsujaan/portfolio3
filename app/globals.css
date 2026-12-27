@@ -71,13 +71,6 @@ html {
   background: var(--accent);
 }
 
-@media (min-width: 1024px) and (min-height: 540px) {
-  html:has(.snap-page) {
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-  }
-}
-
 @keyframes fade-in-up {
   from {
     opacity: 0;

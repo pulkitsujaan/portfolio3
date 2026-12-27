@@ -23,7 +23,7 @@ const personJsonLd = {
 
 export default function Home() {
   return (
-    <div className="snap-page min-h-screen w-full bg-background text-foreground">
+    <div className="min-h-screen w-full bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

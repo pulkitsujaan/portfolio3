@@ -6,7 +6,7 @@ export default function Skills() {
     <section
       id="skills"
       aria-label="Skills"
-      className="relative w-full scroll-mt-[var(--navbar-h)] bg-background text-foreground lg:flex lg:h-svh lg:min-h-[540px] lg:snap-start lg:snap-always lg:scroll-mt-0 lg:flex-col lg:justify-center lg:pt-[var(--navbar-h)]"
+      className="relative w-full scroll-mt-[var(--navbar-h)] bg-background text-foreground lg:flex lg:h-svh lg:min-h-[540px] lg:scroll-mt-0 lg:flex-col lg:justify-center lg:pt-[var(--navbar-h)]"
     >
       <div className="flex w-full flex-col gap-7 px-6 py-10 md:gap-10 md:px-[4%] md:py-20 lg:gap-[clamp(2.5rem,6svh,4.5rem)] lg:py-0">
         <ScrollFade>
