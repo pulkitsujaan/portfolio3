@@ -102,7 +102,7 @@ export default function ContactForm({ email }: { email: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex cursor-pointer items-center gap-3 bg-foreground px-7 py-3.5 font-sans text-[13px] font-bold uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60"
+          className="group inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-3 bg-foreground px-7 py-3.5 font-sans text-[13px] font-bold uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           <span>{status === "sending" ? "Sending..." : "Send message"}</span>
           {status !== "sending" && (

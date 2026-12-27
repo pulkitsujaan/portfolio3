@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import { Anton, Montserrat, Pixelify_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const anton = Anton({
   variable: "--font-anton",
   subsets: ["latin"],
   weight: "400",
+});
+
+const droid = localFont({
+  src: "./fonts/droid.otf",
+  variable: "--font-droid",
+  weight: "400",
+  style: "normal",
+  display: "swap",
 });
 
 const montserrat = Montserrat({
@@ -78,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${montserrat.variable} ${pixelifySans.variable} h-full antialiased`}
+      className={`${anton.variable} ${droid.variable} ${montserrat.variable} ${pixelifySans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>

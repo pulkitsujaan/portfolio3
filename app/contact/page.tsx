@@ -21,14 +21,14 @@ export default function ContactPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
       <Navbar />
-      <main className="flex-1 px-6 pt-[calc(var(--navbar-h)+clamp(2.5rem,7svh,5rem))] pb-24 md:px-[4%]">
+      <main className="flex-1 px-6 pt-[calc(var(--navbar-h)+clamp(2rem,6svh,5rem))] pb-16 md:px-[4%] md:pb-24">
         <div className="flex flex-col gap-12 md:gap-16">
           {/* Page header */}
           <header className="flex flex-col gap-6 border-b border-foreground/15 pb-10 md:flex-row md:items-end md:justify-between md:pb-12">
             <div className="flex flex-col gap-5">
               <Link
                 href="/"
-                className="relative z-10 w-fit font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-foreground/60 transition-colors hover:text-accent"
+                className="relative z-10 inline-flex min-h-[40px] w-fit items-center font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-foreground/60 transition-colors hover:text-accent md:min-h-0"
               >
                 ← Back home
               </Link>
@@ -64,7 +64,7 @@ export default function ContactPage() {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <a
                     href={`mailto:${SITE.email}`}
-                    className="font-sans text-[clamp(16px,1.5vw,24px)] font-normal text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                    className="inline-flex min-h-[40px] min-w-0 items-center break-all font-sans text-[clamp(16px,1.5vw,24px)] font-normal text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent sm:break-normal"
                   >
                     {SITE.email}
                   </a>
@@ -79,7 +79,7 @@ export default function ContactPage() {
                     href={SITE.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-foreground/25 px-4 py-2 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground hover:bg-foreground/10"
+                    className="inline-flex min-h-[40px] items-center gap-2 border border-foreground/25 px-4 py-2 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground hover:bg-foreground/10"
                   >
                     <span>Resume (PDF)</span>
                     <span aria-hidden="true">↗</span>

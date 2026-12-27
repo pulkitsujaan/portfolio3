@@ -4,12 +4,12 @@
   --background: #171717;
   --foreground: #ffffff;
   --accent: #e82f30;
-  --navbar-h: clamp(72px, 10svh, 92px);
+  --navbar-h: clamp(52px, 7.5svh, 60px);
 }
 
 @media (min-width: 768px) {
   :root {
-    --navbar-h: clamp(48px, min(11.97svh, 14vw), 115px);
+    --navbar-h: clamp(56px, min(9svh, 10vw), 88px);
   }
 }
 
@@ -22,6 +22,13 @@
   --font-pixel: var(--font-pixel), "Pixelify Sans", monospace;
   --font-anton: var(--font-anton), "Anton", sans-serif;
   --font-montserrat: var(--font-montserrat), "Montserrat", sans-serif;
+}
+
+@media (max-width: 1023px) {
+  .font-hero-mobile {
+    font-family: var(--font-droid), "Droid", sans-serif;
+    letter-spacing: 0;
+  }
 }
 
 body {
@@ -64,7 +71,7 @@ html {
   background: var(--accent);
 }
 
-@media (min-width: 768px) and (min-height: 540px) {
+@media (min-width: 1024px) and (min-height: 540px) {
   html:has(.snap-page) {
     scroll-snap-type: y mandatory;
     scroll-behavior: smooth;

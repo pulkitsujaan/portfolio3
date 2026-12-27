@@ -20,7 +20,7 @@ export default function CopyEmailButton({ email }: { email: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="cursor-pointer border border-foreground/25 px-3.5 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-accent hover:text-accent"
+      className="inline-flex min-h-[40px] cursor-pointer items-center justify-center border border-foreground/25 px-4 py-2 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-accent hover:text-accent"
     >
       {status === "copied"
         ? "Copied"

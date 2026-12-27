@@ -20,14 +20,14 @@ export default function WorkPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
       <Navbar />
-      <main className="flex-1 px-6 pt-[calc(var(--navbar-h)+clamp(2.5rem,7svh,5rem))] pb-24 md:px-[4%]">
+      <main className="flex-1 px-6 pt-[calc(var(--navbar-h)+clamp(2rem,6svh,5rem))] pb-16 md:px-[4%] md:pb-24">
         <div className="flex flex-col gap-12 md:gap-16">
           {/* Page header */}
           <header className="flex flex-col gap-6 border-b border-foreground/15 pb-10 md:flex-row md:items-end md:justify-between md:pb-12">
             <div className="flex flex-col gap-5">
               <Link
                 href="/"
-                className="relative z-10 w-fit font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-foreground/60 transition-colors hover:text-accent"
+                className="relative z-10 inline-flex min-h-[40px] w-fit items-center font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-foreground/60 transition-colors hover:text-accent md:min-h-0"
               >
                 ← Back home
               </Link>
@@ -56,7 +56,7 @@ export default function WorkPage() {
             </div>
             <Link
               href="/contact"
-              className="group inline-flex shrink-0 items-center gap-3 bg-foreground px-7 py-4 font-sans text-[14px] font-bold uppercase tracking-[0.08em] text-background transition-colors hover:bg-accent hover:text-foreground"
+              className="group inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-3 bg-foreground px-7 py-4 font-sans text-[14px] font-bold uppercase tracking-[0.08em] text-background transition-colors hover:bg-accent hover:text-foreground sm:w-auto"
             >
               <span>Get in touch</span>
               <span
